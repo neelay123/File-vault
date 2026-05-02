@@ -189,3 +189,191 @@ file-hub/
 
 Make sure to test the zip file and video before submitting to ensure they are complete and working as expected.
 
+---
+
+## Setting Up After Receiving the Submission
+
+If you've received or downloaded the submission zip file, follow these steps to set up and run the project:
+
+### 1. Extract the Zip File
+
+```bash
+# Extract the submission zip
+unzip username_YYYYMMDD.zip
+cd dplat-file-vault-coding-challenge
+```
+
+### 2. Set Up Python Virtual Environment
+
+```bash
+# Create virtual environment (from project root)
+python -m venv venv
+
+# Activate virtual environment
+# On Windows:
+venv\Scripts\activate
+
+# On macOS/Linux:
+source venv/bin/activate
+```
+
+### 3. Install Dependencies
+
+```bash
+cd backend
+pip install -r requirements.txt
+```
+
+### 4. Create Required Directories
+
+```bash
+# Still in backend directory
+# On Windows:
+New-Item -ItemType Directory -Force -Path media,staticfiles,data
+
+# On macOS/Linux:
+mkdir -p media staticfiles data
+```
+
+### 5. Create Environment File (Optional)
+
+Create a `.env` file in the backend directory if you want to customize settings:
+
+```bash
+
+DEBUG=True
+SECRET_KEY=your-secret-key
+ALLOWED_HOSTS=localhost,127.0.0.1
+
+```
+
+
+### 6. Run Database Migrations
+
+```bash
+# Still in backend directory
+python manage.py migrate
+```
+
+### 7. Start the Server
+
+```bash
+# From backend directory
+python manage.py runserver
+```
+
+The server will start at `http://localhost:8000`
+
+### 8. Run Tests (Optional)
+
+```bash
+# From project root (go back one directory)
+cd ..
+
+# Run all tests
+python run_all_tests.py
+
+# Or run individual test files
+python test_api.py
+python test_concurrent_rate_limit.py
+python test_race_conditions.py
+```
+
+### 9. Verify Installation
+
+Test the API with a simple request:
+
+```bash
+# In a new terminal
+curl http://localhost:8000/api/files/ -H "UserId: test"
+```
+
+You should receive an empty array `[]` response.
+
+### Troubleshooting Setup Issues
+
+**Issue: "ModuleNotFoundError" for Django or other packages**
+```bash
+# Solution: Reinstall all dependencies
+pip install --ignore-installed -r requirements.txt
+```
+
+**Issue: "No module named 'asgiref.sync'" or similar**
+```bash
+# Solution: Reinstall the specific package
+pip install --ignore-installed asgiref certifi charset-normalizer
+```
+
+**Issue: Database errors**
+```bash
+# Solution: Reset and remigrate the database
+rm data/db.sqlite3  # or delete the file manually
+python manage.py migrate
+```
+
+**Issue: Port 8000 already in use**
+```bash
+# Solution: Use a different port
+python manage.py runserver 8001
+```
+
+### Quick Start Commands Summary
+
+```bash
+# Complete setup from scratch (Windows)
+unzip username_YYYYMMDD.zip
+cd dplat-file-vault-coding-challenge
+python -m venv venv
+venv\Scripts\activate
+cd backend
+pip install -r requirements.txt
+mkdir media, staticfiles, data
+python manage.py migrate
+python manage.py runserver
+
+# In another terminal - run tests
+cd dplat-file-vault-coding-challenge
+venv\Scripts\activate
+python run_all_tests.py
+```
+
+```bash
+# Complete setup from scratch (macOS/Linux)
+unzip username_YYYYMMDD.zip
+cd dplat-file-vault-coding-challenge
+python -m venv venv
+source venv/bin/activate
+cd backend
+pip install -r requirements.txt
+mkdir -p media staticfiles data
+python manage.py migrate
+python manage.py runserver
+
+# In another terminal - run tests
+cd dplat-file-vault-coding-challenge
+source venv/bin/activate
+python run_all_tests.py
+```
+
+### What's Included in the Submission
+
+- ✅ Complete Django backend with REST API
+- ✅ Database schema and migrations
+- ✅ Test suite (3 comprehensive test files)
+- ✅ Documentation (API.md, IMPLEMENTATION.md, TESTING.md, TECHNICAL_NOTES.md)
+- ✅ Utility scripts (reset_database.py, run_all_tests.py)
+- ✅ Configuration files (.gitignore, requirements.txt)
+
+### Expected Test Results
+
+When you run `python run_all_tests.py`, you should see:
+
+```
+✅ PASS  Main API Test Suite
+✅ PASS  Concurrent Rate Limiting Test
+✅ PASS  Race Condition Protection Test
+
+Total: 3/3 test suites passed
+🎉 All tests passed! API is production-ready!
+```
+

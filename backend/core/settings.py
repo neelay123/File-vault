@@ -51,6 +51,8 @@ MIDDLEWARE = [
   "django.contrib.auth.middleware.AuthenticationMiddleware",
   "django.contrib.messages.middleware.MessageMiddleware",
   "django.middleware.clickjacking.XFrameOptionsMiddleware",
+  "files.middleware.UserIdMiddleware",
+  "files.middleware.RateLimitMiddleware",
 ]
 
 ROOT_URLCONF = "core.urls"
@@ -143,3 +145,15 @@ REST_FRAMEWORK = {
         'rest_framework.parsers.FormParser',
     ],
 }
+
+# Storage Quota Settings
+STORAGE_QUOTA_PER_USER_MB = int(os.environ.get('STORAGE_QUOTA_MB', '10'))
+STORAGE_QUOTA_PER_USER_BYTES = STORAGE_QUOTA_PER_USER_MB * 1024 * 1024
+
+# Rate Limiting Settings
+RATE_LIMIT_CALLS = int(os.environ.get('RATE_LIMIT_CALLS', '2'))
+RATE_LIMIT_PERIOD_SECONDS = int(os.environ.get('RATE_LIMIT_PERIOD', '1'))
+
+# Deduplication Settings
+USE_DEDUPLICATION = True
+DEDUPLICATION_HASH_ALGORITHM = 'sha256'
