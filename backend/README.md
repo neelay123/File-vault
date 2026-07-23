@@ -1,6 +1,6 @@
-# File Hub Backend
+# File Vault Backend
 
-Django-based backend for the File Hub application, providing a robust API for file management.
+Django-based backend for File Vault, providing a robust API for file management.
 
 ## 🚀 Technology Stack
 
